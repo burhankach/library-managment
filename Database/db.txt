@@ -1,0 +1,338 @@
+LibraryDB
+│
+├── libraries
+├── users
+├── books
+└── transactions
+
+
+use LibraryDB
+
+
+db.libraries.insertOne({
+    _id : 101,
+    collegeName : "MLP",
+    address: "Surat, Gujrat",
+    phone : "1234567890",
+    email : "library@mlp.com",
+    status : "Active"
+})
+
+db.users.insertOne({
+    _id: "101-00001",
+    collegeId : 101,
+    studentId : 00001,
+    name: "Burhan Kach",
+    role: "Student",
+    department: "BCA",
+    year: 3,
+    phone: "9876543210",
+    email: "burhan@gmail.com",
+    password: "hashedPassword",
+    status: "Active"
+})
+
+db.books.insertOne({
+    _id: "101-05-001-001",
+    collegeId: 101,
+    rackNo: 05,
+    bookCode: 001,
+    copyNo: 001,
+    title: "Java Programming",
+    author: "Herbert Schildt",
+    publisher: "McGraw Hill",
+    category: "Programming",
+    language: "English",
+    price: 650,
+    purchaseDate: "2026-07-29",
+    status: "Available"
+})
+
+db.books.insertMany([
+
+    {
+        _id: "101-05-002-001",
+        collegeId: 101,
+        rackNo: 5,
+        bookCode: 2,
+        copyNo: 1,
+        title: "Data Structures",
+        author: "Seymour Lipschutz",
+        publisher: "McGraw Hill",
+        category: "Programming",
+        language: "English",
+        price: 550,
+        purchaseDate: "2026-07-29",
+        status: "Available"
+    },
+
+    {
+        _id: "101-05-003-001",
+        collegeId: 101,
+        rackNo: 5,
+        bookCode: 3,
+        copyNo: 1,
+        title: "Operating System Concepts",
+        author: "Abraham Silberschatz",
+        publisher: "Wiley",
+        category: "Computer Science",
+        language: "English",
+        price: 750,
+        purchaseDate: "2026-07-29",
+        status: "Available"
+    },
+
+    {
+        _id: "101-05-004-001",
+        collegeId: 101,
+        rackNo: 5,
+        bookCode: 4,
+        copyNo: 1,
+        title: "Database System Concepts",
+        author: "Abraham Silberschatz",
+        publisher: "McGraw Hill",
+        category: "Database",
+        language: "English",
+        price: 820,
+        purchaseDate: "2026-07-29",
+        status: "Available"
+    },
+
+    {
+        _id: "101-05-005-001",
+        collegeId: 101,
+        rackNo: 5,
+        bookCode: 5,
+        copyNo: 1,
+        title: "Computer Networks",
+        author: "Andrew S. Tanenbaum",
+        publisher: "Pearson",
+        category: "Networking",
+        language: "English",
+        price: 690,
+        purchaseDate: "2026-07-29",
+        status: "Available"
+    },
+
+    {
+        _id: "101-05-006-001",
+        collegeId: 101,
+        rackNo: 5,
+        bookCode: 6,
+        copyNo: 1,
+        title: "Python Programming",
+        author: "John Zelle",
+        publisher: "Franklin Beedle",
+        category: "Programming",
+        language: "English",
+        price: 480,
+        purchaseDate: "2026-07-29",
+        status: "Available"
+    },
+
+    {
+        _id: "101-05-007-001",
+        collegeId: 101,
+        rackNo: 5,
+        bookCode: 7,
+        copyNo: 1,
+        title: "Web Technologies",
+        author: "Uttam K. Roy",
+        publisher: "Oxford",
+        category: "Web Development",
+        language: "English",
+        price: 520,
+        purchaseDate: "2026-07-29",
+        status: "Available"
+    },
+
+    {
+        _id: "101-05-008-001",
+        collegeId: 101,
+        rackNo: 5,
+        bookCode: 8,
+        copyNo: 1,
+        title: "Software Engineering",
+        author: "Ian Sommerville",
+        publisher: "Pearson",
+        category: "Software",
+        language: "English",
+        price: 730,
+        purchaseDate: "2026-07-29",
+        status: "Available"
+    },
+
+    {
+        _id: "101-05-009-001",
+        collegeId: 101,
+        rackNo: 5,
+        bookCode: 9,
+        copyNo: 1,
+        title: "Computer Graphics",
+        author: "Donald Hearn",
+        publisher: "Pearson",
+        category: "Graphics",
+        language: "English",
+        price: 610,
+        purchaseDate: "2026-07-29",
+        status: "Available"
+    },
+
+    {
+        _id: "101-05-010-001",
+        collegeId: 101,
+        rackNo: 5,
+        bookCode: 10,
+        copyNo: 1,
+        title: "Artificial Intelligence",
+        author: "Stuart Russell",
+        publisher: "Pearson",
+        category: "Artificial Intelligence",
+        language: "English",
+        price: 950,
+        purchaseDate: "2026-07-29",
+        status: "Available"
+    }
+]);
+
+db.transactions.insertMany([
+
+    {
+        _id: "TR000001",
+        bookId: "101-05-001-001",
+        userId: "101-00001",
+        issueDate: "2026-07-01",
+        dueDate: "2026-07-15",
+        returnDate: "2026-07-14",
+        issuedBy: "101-00099",
+        returnedBy: "101-00099",
+        fine: 0,
+        status: "Returned"
+    },
+
+    {
+        _id: "TR000002",
+        bookId: "101-05-002-001",
+        userId: "101-00002",
+        issueDate: "2026-07-03",
+        dueDate: "2026-07-17",
+        returnDate: "2026-07-19",
+        issuedBy: "101-00099",
+        returnedBy: "101-00099",
+        fine: 20,
+        status: "Returned"
+    },
+
+    {
+        _id: "TR000003",
+        bookId: "101-05-003-001",
+        userId: "101-00003",
+        issueDate: "2026-07-05",
+        dueDate: "2026-07-19",
+        returnDate: null,
+        issuedBy: "101-00099",
+        returnedBy: null,
+        fine: 0,
+        status: "Issued"
+    },
+
+    {
+        _id: "TR000004",
+        bookId: "101-05-004-001",
+        userId: "101-00004",
+        issueDate: "2026-07-06",
+        dueDate: "2026-07-20",
+        returnDate: "2026-07-20",
+        issuedBy: "101-00099",
+        returnedBy: "101-00099",
+        fine: 0,
+        status: "Returned"
+    },
+
+    {
+        _id: "TR000005",
+        bookId: "101-05-005-001",
+        userId: "101-00005",
+        issueDate: "2026-07-08",
+        dueDate: "2026-07-22",
+        returnDate: "2026-07-25",
+        issuedBy: "101-00099",
+        returnedBy: "101-00099",
+        fine: 30,
+        status: "Returned"
+    },
+
+    {
+        _id: "TR000006",
+        bookId: "101-05-006-001",
+        userId: "101-00006",
+        issueDate: "2026-07-10",
+        dueDate: "2026-07-24",
+        returnDate: null,
+        issuedBy: "101-00099",
+        returnedBy: null,
+        fine: 0,
+        status: "Issued"
+    },
+
+    {
+        _id: "TR000007",
+        bookId: "101-05-007-001",
+        userId: "101-00007",
+        issueDate: "2026-07-12",
+        dueDate: "2026-07-26",
+        returnDate: "2026-07-24",
+        issuedBy: "101-00099",
+        returnedBy: "101-00099",
+        fine: 0,
+        status: "Returned"
+    },
+
+    {
+        _id: "TR000008",
+        bookId: "101-05-008-001",
+        userId: "101-00008",
+        issueDate: "2026-07-14",
+        dueDate: "2026-07-28",
+        returnDate: null,
+        issuedBy: "101-00099",
+        returnedBy: null,
+        fine: 0,
+        status: "Issued"
+    },
+
+    {
+        _id: "TR000009",
+        bookId: "101-05-009-001",
+        userId: "101-00009",
+        issueDate: "2026-07-15",
+        dueDate: "2026-07-29",
+        returnDate: "2026-07-29",
+        issuedBy: "101-00099",
+        returnedBy: "101-00099",
+        fine: 0,
+        status: "Returned"
+    },
+
+    {
+        _id: "TR000010",
+        bookId: "101-05-010-001",
+        userId: "101-00010",
+        issueDate: "2026-07-18",
+        dueDate: "2026-08-01",
+        returnDate: null,
+        issuedBy: "101-00099",
+        returnedBy: null,
+        fine: 0,
+        status: "Issued"
+    }
+]);
+
+db.users.updateOne(
+    {_id : "101-00001"},
+    {
+        $set : {
+            phone : "999999999"
+        }
+    }
+)
