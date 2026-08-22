@@ -27,6 +27,28 @@ const createBook = async (req, res) => {
     }
 };
 
+// add copy of book
+addBookCopy = async (req, res) => {
+    try {
+
+        const data = {
+            ...req.body,
+            bookCode: Number(req.params.bookCode)
+        };
+
+        const book = await bookService.addBookCopy(data);
+
+        res.status(201).json(book);
+
+    } catch (error) {
+
+        res.status(error.status || 500).json({
+            message: error.message
+        });
+
+    }
+};
+
 // Updating Book 
 const updateBook = async (req, res) => {
     try {
@@ -77,10 +99,32 @@ const deleteBook = async (req, res) => {
     }
 };
 
+// Add Multiple Books 
+const addMultipleBookCopies = async (req, res) => {
+    try{
+        const data = {
+            ...req.body,
+            bookCode : Number(req.params.bookCode)
+        };
+
+        const copies = await bookService.addMultipleBookCopies(data);
+        res.status(201).json({
+            message : `${copies.length} copies added succesfully.`,
+            copies : copies
+        });
+        
+    } catch (error) {
+        res.status(error.status || 500).json({
+            message : error.message 
+        });
+    }
+};
 
 module.exports = {
     getBooks,
     createBook,
+    addBookCopy,
+    addMultipleBookCopies,
     updateBook,
-    deleteBook
+    deleteBook,
 };

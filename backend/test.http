@@ -1,16 +1,8 @@
-POST http://localhost:5000/api/books
+POST http://localhost:5000/api/books/10/copies/bulk
 Content-Type: application/json
 
 {
     "collegeId": 101,
-    "rackNo": 5,
-    "title": "Clean Code",
-    "author": "Robert C. Martin",
-    "publisher": "Prentice Hall",
-    "isbn": "9780132350884",
-    "edition": "1st",
-    "category": "Programming",
-    "language": "English",
-    "price": 750,
-    "purchaseDate": "2026-08-16"
+    "quantity": 5,
+    "rackNo": 8
 }

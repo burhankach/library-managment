@@ -4,6 +4,7 @@ const generateBookId = require("../utils/bookId");
 const getNextBookCode = require("../utils/nextBookCode");
 const getNextCopyNo = require("../utils/nextCopyNo");
 
+// Creating a new book 
 const createBook = async(data) => {
 
     const {
@@ -105,6 +106,182 @@ const createBook = async(data) => {
     return book;
 };
 
+// Adding copies of existing book
+const addBookCopy = async(data) => {
+
+    const {
+        collegeId,
+        bookCode,
+        rackNo,
+        price,
+        purchaseDate
+    } = data;
+
+    // Find The existing Book
+    const existingBook = await Book.findOne({
+        collegeId : collegeId,
+        bookCode : bookCode
+    });
+    
+    if (!existingBook) {
+        const error = new Error(
+            "Book not found. Cannot add copy."
+        );
+        error.status = 404;
+        throw error;
+    }
+
+    // Find next copy number 
+    const copyNo = await getNextCopyNo(
+        collegeId,
+        bookCode
+    );
+
+    // Generate permanent ID 
+    const bookId = generateBookId(
+        collegeId,
+        bookCode,
+        copyNo
+    );
+
+    // Creating new copy using the existing book's information
+    const newCopy = await Book.create({
+        _id: bookId,
+
+        collegeId: collegeId,
+
+        bookCode: bookCode,
+
+        copyNo: copyNo,
+
+        rackNo: rackNo,
+
+        title: existingBook.title,
+
+        author: existingBook.author,
+
+        publisher: existingBook.publisher,
+
+        isbn: existingBook.isbn,
+
+        edition: existingBook.edition,
+
+        category: existingBook.category,
+
+        language: existingBook.language,
+
+        price: price ?? existingBook.price,
+
+        purchaseDate: purchaseDate ?? existingBook.purchaseDate,
+
+        status: "Available"
+    });
+    return newCopy;
+}
+
+// Adding Multiple Books at once 
+const addMultipleBookCopies = async (data) => {
+
+    const {
+        collegeId,
+        bookCode,
+        quantity,
+        rackNo,
+        price,
+        purchaseDate
+    } = data;
+
+    // 1. Validate quantity
+
+    if (quantity === undefined || quantity === null || !Number.isInteger(Number(quantity)) || Number(quantity) < 1 ) {
+        const error = new Error(
+            "Quantity must be a whole number greater than 0."
+        );
+
+        error.status = 400;
+
+        throw error;
+    }
+
+    const quantityNumber = Number(quantity);
+
+    // 2. Finding the existing book
+    const existingBook = await Book.findOne({
+        collegeId : collegeId,
+        bookCode : bookCode
+    });
+
+    if (!existingBook) {
+        const error = new Error(
+            "Book not found, Cannot add copies."
+        );
+
+        error.status = 400;
+
+        throw error;
+    }
+
+    // 3. Find the next copy number 
+    const lastCopy = await Book.findOne({
+        collegeId : collegeId,
+        bookCode : bookCode
+    }).sort({
+        copyNo : -1
+    });
+
+    let nextCopyNo = lastCopy ? lastCopy.copyNo + 1 : 1;
+
+    // 4.  Create Copies 
+
+    const copies = [];
+
+    for (let i = 0; i < quantityNumber; i++) {
+        const copyNo = nextCopyNo + i;
+
+        const bookId = generateBookId(
+            collegeId,
+            bookCode,
+            copyNo
+        );
+
+        copies.push({
+            _id: bookId,
+
+            collegeId: collegeId,
+
+            bookCode: bookCode,
+
+            copyNo: copyNo,
+
+            rackNo: rackNo,
+
+            title: existingBook.title,
+
+            author: existingBook.author,
+
+            publisher: existingBook.publisher,
+
+            isbn: existingBook.isbn,
+
+            edition: existingBook.edition,
+
+            category: existingBook.category,
+
+            language: existingBook.language,
+
+            price: price ?? existingBook.price,
+
+            purchaseDate: purchaseDate ?? existingBook.purchaseDate,
+
+            status: "Available"
+        });
+    }
+    const createdCopies = await Book.insertMany(copies);
+    return createdCopies;
+}
+
 module.exports = {
-    createBook
+    createBook,
+    addBookCopy,
+    addMultipleBookCopies
 }
