@@ -1,8 +1,9 @@
 const Book = require("../models/Book");
 
-const generateBookId = require("../utils/bookId");
-const getNextBookCode = require("../utils/nextBookCode");
-const getNextCopyNo = require("../utils/nextCopyNo");
+const generateBookId    = require("../utils/bookId");
+const getNextBookCode   = require("../utils/nextBookCode");
+const getNextCopyNo     = require("../utils/nextCopyNo");
+const findExistingBook  = require("../utils/findExistingBook")
 
 // Creating a new book 
 const createBook = async(data) => {
@@ -45,23 +46,23 @@ const createBook = async(data) => {
     // 2. If no ISBN, check title/author/publisher/etc.
 
     if (!isbn || isbn.trim() === "") {
-        possibleBook = await Book.findOne({
+        const possibleBook = await Book.findOne({
             collegeId       : collegeId,
             title           : title,
             author          : author.trim(),
             publisher       : publisher.trim(),
-            eddition        : edittion || null,
+            edition         : edition || null,
             language        : language.trim()
         });
 
         if (possibleBook) {
             const error = new Error(
-                "A book With This ISBN already exists."
+                "A similar book already exists"
             );
 
             error.status = 409;
 
-            error.existingBook = existingBook;
+            error.existingBook = possibleBook;
 
             throw error;            
         }

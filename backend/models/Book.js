@@ -88,6 +88,17 @@ const bookSchema =  new mongoose.Schema({
     }
 });
 
+bookSchema.index(
+    {
+        collegeId : 1,
+        bookCode : 1,
+        copyNo : 1
+    },
+    {
+        unique : true
+    }
+);
+
 const Book = mongoose.model("Book", bookSchema);
 
 module.exports = Book;
